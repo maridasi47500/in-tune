@@ -26,3 +26,47 @@ INSERT OR IGNORE INTO contacts (contact_id, first_name, last_name, email, phone)
 VALUES( '1', 'anonyme', 'noname', 'anonymous@email.fr', '+2653546434');
 INSERT OR IGNORE INTO contacts (contact_id, first_name, last_name, email, phone)
 VALUES( '2', 'anne onim', 'onim', 'anne.onim@email.com', '+86877779898');
+create table if not exists user(
+        id integer primary key autoincrement,
+        username text,
+            email text,
+            password text,
+            phone text,
+            country_id text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
+create table if not exists country(
+        id integer primary key autoincrement,
+        name text,
+            language_id text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
+create table if not exists language(
+        id integer primary key autoincrement,
+        name text,
+            short_name text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
+create table if not exists carte_visuelle(
+        id integer primary key autoincrement,
+        pic text,
+            user_id text,
+            description text,
+            timestamp text,
+            language_id text,
+            lat text,
+            lon text,
+            place_name text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
+create table if not exists post(
+        id integer primary key autoincrement,
+        language_id text,
+            content text,
+            user_id text,
+            lat text,
+            lon text,
+            place_name text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
+create table if not exists translation_for_visitor(
+        id integer primary key autoincrement,
+        carte_id text,
+            country_id text,
+            language_id text
+      , created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                );
